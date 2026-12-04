@@ -5,423 +5,278 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oteniya Oluwatobi Jeremiah | Portfolio</title>
+    <meta name="description"
+        content="Tobi Oteniya, software engineer in Kigali. Robotics, cybersecurity and AI tools that run in the real world.">
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <!-- CSS file -->
-    <link rel="stylesheet" type="text/css" href="style.css">
-
-    <!-- Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=1796299546">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
 </head>
 
-<body>
-    <!-- Background Blobs -->
-    <div class="bg-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
+<!-- Security folks: there's a flag on this page. This is half of it: VE9CSXthZnJv -->
 
-    <!----Hero Section Start-->
-    <div class="hero" id="home">
-        <nav>
-            <a href="#" class="logo">Tobi Oteniya<span>.</span></a>
+<body>
+    <a class="skip" href="#work">Skip to projects</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero panel" id="home">
+        <nav class="nav">
+            <a href="#home" class="nav-name">Tobi Oteniya</a>
             <ul>
-                <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#lab">Lab</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
+                <li><a href="#terminal">Terminal</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
             </ul>
-            <div class="btn-nav-wrapper">
-                <a class="btn-nav" href="mailto:oluwatobijeremiahoteniya@gmail.com">Contact Me</a>
-            </div>
         </nav>
 
-        <div class="hero-content reveal">
-            <h4>Software Engineer | Cybersecurity | Robotics</h4>
-            <h1>Oteniya <span>Oluwatobi</span> Jeremiah</h1>
-            <p>Building resilient software, intelligent systems, and practical robotics experiences with a focus on
-                cybersecurity, education, and youth empowerment across Africa.</p>
+        <p class="hero-word" aria-hidden="true">Tobi</p>
 
-            <div class="hero-btns">
-                <a href="#projects" class="btn-primary">View Projects</a>
-                <a href="#about" class="btn-secondary">Learn More</a>
+        <div class="hero-foot">
+            <div class="hero-intro">
+                <h1>Oteniya Oluwatobi Jeremiah</h1>
+                <p>Software engineer in Kigali. I build robots, test how systems break, and ship AI that works on real
+                    roads.</p>
+                <div class="hero-actions">
+                    <a href="#work" class="btn btn-light magnetic">See my work</a>
+                    <a href="mailto:oluwatobijeremiahoteniya@gmail.com" class="btn btn-ghost magnetic">Email me</a>
+                </div>
             </div>
         </div>
+    </header>
+
+    <!-- the 3D me: a small head in the corner that follows you down the page -->
+    <div class="stage" id="stage">
+        <canvas id="avatar" aria-label="A 3D cartoon of Tobi that follows your cursor. Click his head."></canvas>
+        <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
     </div>
 
-    <!---About Section Start-->
-    <section class="About" id="about">
-        <div class="section-header reveal">
-            <p>Biography</p>
-            <h2>About <span>Me</span></h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-img-wrapper reveal">
-                <img src="images/profile_pic.jpg" alt="Oteniya Oluwatobi Jeremiah" class="about-img" />
-            </div>
-            <div class="about-content reveal">
-                <h3>BSc Software Engineering Student @ ALU Rwanda</h3>
-                <p>
-                    I'm Oteniya Oluwatobi Jeremiah, a software engineering student at the African Leadership University
-                    with hands-on experience in frontend development, AI integration, cybersecurity, and robotics. I
-                    enjoy turning complex systems into useful, human-centered experiences.
-                </p>
-                <p>
-                    My goal is to build secure and intelligent technology that solves real-world problems in Africa and
-                    beyond, from job discovery to automation and the physical world.
-                </p>
+    <main>
+        <!-- ============ ABOUT ============ -->
+        <section class="about panel" id="about" data-say="That's me, in words. Keep scrolling.">
+            <div class="wrap">
+                <h2>About</h2>
+                <p class="manifesto" id="manifesto">I'm a software engineer in Kigali, and I like problems you can
+                    touch. A rover that has to cross real turf in front of judges. A server someone is actively trying
+                    to get into. A model that has to run on a cheap phone in a moving car. I write the code, wire the
+                    sensors, and test what happens when it all goes wrong.</p>
 
-                <div class="lang-strip">
-                    <p class="lang-label">Languages &amp; Tools</p>
-                    <div class="lang-badges">
-                        <span class="lang-badge"><i class="fa-brands fa-python"></i> Python</span>
-                        <span class="lang-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
-                        <span class="lang-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
-                        <span class="lang-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
-                        <span class="lang-badge"><i class="fa-brands fa-react"></i> React</span>
-                        <span class="lang-badge"><i class="fa-brands fa-node-js"></i> Node.js</span>
-                        <span class="lang-badge"><i class="fa-brands fa-git-alt"></i> Git</span>
-                        <span class="lang-badge"><i class="fas fa-robot"></i> TensorFlow.js</span>
-                        <span class="lang-badge"><i class="fa-brands fa-figma"></i> Figma</span>
-                        <span class="lang-badge"><i class="fas fa-database"></i> SQL</span>
+                <div class="stats focus">
+                    <div class="stat">
+                        <span class="focus-title">Robotics</span>
+                        <span class="stat-label">Rover software with the ALU Robotics Club. We took 2nd at PARC 2025
+                            and Best Live Demonstration.</span>
+                    </div>
+                    <div class="stat">
+                        <span class="focus-title">Cybersecurity</span>
+                        <span class="stat-label">ALX Cyber Security graduate, building TROJAN, an AI security platform
+                            for small businesses.</span>
+                    </div>
+                    <div class="stat">
+                        <span class="focus-title">AI</span>
+                        <span class="stat-label">Driver Watch spots tired and distracted drivers in real time, right in
+                            the browser.</span>
+                    </div>
+                </div>
+
+                <div class="about-row">
+                    <figure class="about-photo tilt">
+                        <img src="images/profile_pic.jpg" alt="Tobi in a plaid shirt and cap, giving a thumbs up"
+                            loading="lazy">
+                        <figcaption>The real one. The afro is under the cap.</figcaption>
+                    </figure>
+                    <div class="about-side">
+                        <p>BSc Software Engineering at the African Leadership University. Facilitator on the ALX
+                            Pathway Program. Member of the ALU Robotics Club team that took 2nd at PARC in Dakar.</p>
+                        <h3>What I work with</h3>
+                        <ul class="stack" id="stack">
+                            <li><i class="fa-brands fa-python"></i> Python</li>
+                            <li><i class="fa-brands fa-js"></i> JavaScript</li>
+                            <li><i class="fa-brands fa-java"></i> Java</li>
+                            <li><i class="fas fa-code"></i> TypeScript</li>
+                            <li><i class="fa-brands fa-react"></i> React</li>
+                            <li><i class="fa-brands fa-node-js"></i> Node.js</li>
+                            <li><i class="fas fa-brain"></i> TensorFlow.js</li>
+                            <li><i class="fas fa-camera"></i> OpenCV</li>
+                            <li><i class="fas fa-database"></i> SQL</li>
+                            <li><i class="fas fa-bolt"></i> Supabase</li>
+                            <li><i class="fa-brands fa-docker"></i> Docker</li>
+                            <li><i class="fas fa-terminal"></i> Bash</li>
+                            <li><i class="fa-brands fa-linux"></i> Linux</li>
+                            <li><i class="fa-brands fa-git-alt"></i> Git</li>
+                        </ul>
+                        <p class="hint">Grab a tag and throw it.</p>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- ============ WORK: scrolls sideways ============ -->
+        <section class="work panel" id="work" data-say="Six projects. Keep scrolling, they slide past.">
+            <div class="work-pin">
+                <div class="work-top">
+                    <h2>Selected work</h2>
+                    <div class="work-meter" aria-hidden="true"><span id="work-meter"></span></div>
+                </div>
+                <div class="work-track" id="work-track"></div>
+            </div>
+        </section>
+
+        <!-- ============ LAB ============ -->
+        <section class="lab panel" id="lab" data-say="Drag the photos around. Double-click one to look closer.">
+            <div class="wrap lab-head">
+                <div>
+                    <h2>The lab</h2>
+                    <p>Build days with the ALU Robotics Club: chassis, wiring, motor controllers and a lot of
+                        zip ties. Drag the photos around the bench.</p>
+                </div>
+                <div class="lab-tools">
+                    <button type="button" class="btn btn-dark" id="tidy">Tidy up</button>
+                    <button type="button" class="btn btn-outline" id="scatter">Scatter</button>
+                </div>
+            </div>
+            <div class="bench" id="bench"></div>
+        </section>
+
+        <!-- ============ HOBBIES ============ -->
+        <section class="hobbies panel" id="hobbies" data-say="Astronomy is my favourite. Click a planet.">
+            <div class="hobbies-head">
+                <h2>When I'm not coding</h2>
+                <p>I'm mostly looking up. Astronomy is my favourite, then football and robots. All three are playable.</p>
+            </div>
+
+            <div class="space" id="space" tabindex="0"
+                aria-label="Interactive solar system. Drag to look around, click a planet or press 1 to 8 to visit one, Escape to come back.">
+                <canvas id="space-canvas"></canvas>
+                <div class="space-card" aria-live="polite">
+                    <p class="space-name" id="space-name">The Solar System</p>
+                    <p class="space-fact" id="space-fact">Drag to look around. Click any planet to fly to it.</p>
+                    <p class="space-stat" id="space-stat" hidden></p>
+                    <button type="button" class="btn btn-light" id="space-back" hidden>Back to the Sun</button>
+                </div>
+                <div class="space-tools">
+                    <label>Time speed <input type="range" id="space-speed" min="0" max="4" step="0.1" value="1"></label>
+                    <button type="button" id="space-zoom-in" aria-label="Zoom in">+</button>
+                    <button type="button" id="space-zoom-out" aria-label="Zoom out">&minus;</button>
+                </div>
+                <p class="space-note">Sizes, distances and speeds aren't to scale, or it would mostly be empty space.</p>
+                <p class="space-label" id="space-label" hidden></p>
+            </div>
+
+            <div class="play-row">
+                <figure class="play" id="ball-play">
+                    <canvas id="ball-canvas" tabindex="0"
+                        aria-label="Keepy-uppy. Click or tap the ball, or press Space, to kick it up."></canvas>
+                    <div class="play-hud">
+                        <span>Touches <b id="ball-count">0</b></span>
+                        <span>Best <b id="ball-best">0</b></span>
+                    </div>
+                    <figcaption><strong>Football.</strong> Keepy-uppy: click the ball before it hits the grass.</figcaption>
+                </figure>
+                <figure class="play" id="rover-play">
+                    <canvas id="rover-canvas" tabindex="0"
+                        aria-label="Robot rover. Click here, then drive with the arrow keys or W A S D. Park it in the yellow box."></canvas>
+                    <div class="play-hud"><span id="rover-status">Park it in the yellow box</span></div>
+                    <div class="pad">
+                        <button type="button" data-drive="up" aria-label="Drive forward">&#9650;</button>
+                        <button type="button" data-drive="left" aria-label="Turn left">&#9664;</button>
+                        <button type="button" data-drive="down" aria-label="Reverse">&#9660;</button>
+                        <button type="button" data-drive="right" aria-label="Turn right">&#9654;</button>
+                    </div>
+                    <figcaption><strong>Robotics.</strong> Click the field, then drive with the arrow keys or WASD.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ============ TERMINAL ============ -->
+        <section class="terminal-section panel" id="terminal"
+            data-say="Type help. Or go hunting for the flag hidden on this page.">
+            <div class="wrap terminal-grid">
+                <div class="terminal-intro">
+                    <h2>Prefer a terminal?</h2>
+                    <p>Ask me things the developer way. Type <code>help</code> to see what I answer to.</p>
+                    <p class="ctf"><i class="fas fa-flag"></i> A flag is hidden on this page in two halves. Find both,
+                        then type <code>submit</code> and the flag.</p>
+                </div>
+                <div class="terminal" id="term">
+                    <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span>
+                        <em>tobi@kigali: ~</em>
+                    </div>
+                    <div class="term-out" id="term-out" aria-live="polite"></div>
+                    <form class="term-line" id="term-form" autocomplete="off">
+                        <label for="term-input" class="prompt">tobi@kigali:~$</label>
+                        <input id="term-input" type="text" spellcheck="false" autocapitalize="off">
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CERTIFICATES ============ -->
+        <section class="certs panel" id="certifications" data-say="The paperwork. Click a card to flip it.">
+            <div class="wrap">
+                <h2>Certificates</h2>
+                <p class="certs-sub">Click a card to flip it. Drag sideways for more.</p>
+            </div>
+            <div class="cert-track" id="cert-track"></div>
+        </section>
+    </main>
+
+    <!-- ============ CONTACT ============ -->
+    <footer class="contact panel" id="contact" data-say="Say hi. I reply.">
+        <div class="wrap">
+            <h2>Building something? Tell me about it.</h2>
+            <div class="mail-row">
+                <a class="mail" href="mailto:oluwatobijeremiahoteniya@gmail.com">oluwatobijeremiahoteniya@gmail.com</a>
+                <button type="button" class="copy" id="copy-mail"><i class="far fa-copy"></i> <span>Copy
+                        email</span></button>
+            </div>
+            <div class="socials">
+                <a href="https://github.com/oteniyatobi" target="_blank" rel="noopener noreferrer"><i
+                        class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/oteniya-oluwatobi-jeremiah-a9b4a433a" target="_blank"
+                    rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="https://www.instagram.com/oteniyatobi" target="_blank" rel="noopener noreferrer"><i
+                        class="fa-brands fa-instagram"></i> Instagram</a>
+            </div>
+            <p class="copyright">&copy; <span id="year">2026</span> Oteniya Oluwatobi Jeremiah</p>
         </div>
-    </section>
-
-    <!---Skills Section Start--->
-    <section class="service" id="skills">
-        <div class="section-header reveal">
-            <p>Capabilities</p>
-            <h2>Technical <span>Skills</span></h2>
-        </div>
-        <div class="grid">
-            <div class="card reveal">
-                <i class="fas fa-code"></i>
-                <h5>Development</h5>
-                <p>Expertise in building responsive UIs using HTML5, CSS3, and JavaScript. Proficient with Git, GitHub,
-                    and modern deployment pipelines.</p>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-robot"></i>
-                <h5>AI & Tools</h5>
-                <p>Advanced certification in AI integration (ALX). Specialized in building AI-powered applications and
-                    chatbots using modern RAG techniques. <a href="#certifications"
-                        style="color: var(--accent); text-decoration: none; font-weight: 500;">View Credentials →</a>
-                </p>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-layer-group"></i>
-                <h5>UI/UX Design</h5>
-                <p>Skilled in using Figma for creating interactive prototypes and user-centric interfaces that drive
-                    engagement.</p>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-shield-halved"></i>
-                <h5>Cybersecurity</h5>
-                <p>Building with secure-by-design thinking, API awareness, input validation, and an interest in
-                    protecting the systems and people who rely on them.</p>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-microchip"></i>
-                <h5>Robotics &amp; Automation</h5>
-                <p>Exploring the connection between software, sensors, and intelligent automation to create systems
-                    that can respond to the real world.</p>
-            </div>
-
-            <div class="card reveal">
-                <i class="fa-brands fa-python"></i>
-                <h5>Python & Scripting</h5>
-                <p>Proficient in Python programming and Bash shell scripting for data processing, database management, and automation.</p>
-            </div>
-        </div>
-    </section>
-
-    <!---Projects Section Start--->
-    <section class="About" id="projects">
-        <div class="section-header reveal">
-            <p>Work</p>
-            <h2>Latest Featured <span>Work</span></h2>
-        </div>
-        <div class="grid">
-            <div class="card project-card featured-project reveal">
-                <div class="project-hero jobs-hero">
-                    <i class="fas fa-briefcase"></i>
-                    <span>AI qualification &amp; job matching</span>
-                </div>
-                <span class="tag">Python APIs &amp; AI orchestration</span>
-                <h5>Jobs.</h5>
-                <p>A qualification-matched job search engine that combines CV parsing, AI-generated role assessments,
-                    live Adzuna listings, and skill-based match scoring into one focused workflow.</p>
-                <div class="project-actions">
-                    <a class="link" href="https://api.thetobi.tech/" target="_blank" rel="noopener noreferrer">Try
-                        Live Demo <i class="fas fa-external-link-alt"></i></a>
-                    <button class="details-toggle" type="button" aria-expanded="false" aria-controls="jobs-details">
-                        <span>How it works</span><i class="fas fa-chevron-down"></i>
-                    </button>
-                </div>
-                <div class="project-details" id="jobs-details" hidden>
-                    <p><strong>Flow:</strong> CV parsing → tailored questions → AI scoring → ranked live jobs.</p>
-                    <p><strong>Built with:</strong> Python standard library, vanilla HTML/CSS/JavaScript, Groq, Adzuna,
-                        and APILayer Resume Parser.</p>
-                    <a class="repo-link" href="https://github.com/oteniyatobi/jobs-search-engine_API-Assignment"
-                        target="_blank" rel="noopener noreferrer">Read the code on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
-
-            <div class="card project-card reveal">
-                <div class="project-hero driverwatch-hero">
-                    <i class="fas fa-eye"></i>
-                    <span>AI Fleet Safety System</span>
-                </div>
-                <span class="tag">AI &amp; Computer Vision</span>
-                <h5>Driver Watch</h5>
-                <p>AI-powered fleet safety system using TensorFlow.js to detect driver fatigue in real-time, trigger emergency protocols, record dashcam footage, and dispatch GPS-aware alerts via WhatsApp.</p>
-                <a class="link" href="https://driverwatch.tech" target="_blank">View Live Site <i class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <div class="project-hero studentbuddy-hero">
-                    <i class="fas fa-brain"></i>
-                    <span>AI Study Companion</span>
-                </div>
-                <span class="tag">EdTech &amp; AI</span>
-                <h5>Student Buddy</h5>
-                <p>Full-stack AI study companion that transforms notes into instant summaries, adaptive quizzes, and personalized study plans — with a 24/7 AI tutor, voice transcription, and gamified progress tracking.</p>
-                <a class="link" href="https://student-buddy-8ct1.vercel.app/" target="_blank">View Live Site <i class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/social-media-analyzer.png" alt="Social Media Feed Analyzer" class="project-img">
-                <span class="tag">Data Analysis & Shell</span>
-                <h5>Social Media Feed Analyzer</h5>
-                <p>Processes a Twitter dataset using Python and Bash scripting to extract user activity insights and identify top active users.</p>
-                <a class="link" href="https://github.com/jerryoteniya/lab2_jerryoteniya" target="_blank">View on GitHub <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/healthcare-system.png" alt="Healthcare Medication Management" class="project-img">
-                <span class="tag">Python & SQL</span>
-                <h5>Healthcare Medication Management System</h5>
-                <p>A comprehensive CLI application for managing pharmacy inventory, patient prescriptions, schedules, and automated dose reminders.</p>
-                <a class="link" href="https://github.com/pmiyienda-dotcom/python_group1_Healthcaresystem_PLP2" target="_blank">View on GitHub <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/attendance-tracker.png" alt="Automated Attendance Tracker" class="project-img">
-                <span class="tag">IaC & Automation</span>
-                <h5>Automated Attendance Tracker</h5>
-                <p>A shell-based Infrastructure as Code deployment system that bootstraps a Python-powered attendance monitoring and alerting tool.</p>
-                <a class="link" href="https://github.com/jerryoteniya/deploy_agent_jerryoteniya" target="_blank">View on GitHub <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/aydotstitches-screenshot.png" alt="AY.DOT Stitches" class="project-img">
-                <span class="tag">Fashion & Lifestyle</span>
-                <h5>AY.DOT Stitches</h5>
-                <p>Bespoke men's & women's fashion website crafted with precision and passion. A stunning platform
-                    showcasing class and style.</p>
-                <a class="link" href="https://aydotstitches.com/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/axiom-screenshot.png" alt="Axiom" class="project-img">
-                <span class="tag">Agri-Tech Innovation</span>
-                <h5>Axiom</h5>
-                <p>Transforming agriculture into a tech innovation space for Rwanda's youth through smart technology,
-                    including hydroponics, IoT, and renewable energy.</p>
-                <a class="link" href="https://axiom-lilac.vercel.app/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/tobyet-screenshot.png" alt="Tobyet Couture" class="project-img">
-                <span class="tag">Fashion & Lifestyle</span>
-                <h5>Tobyet Couture</h5>
-                <p>A luxury bespoke fashion showcase designed for the sophisticated Nigerian woman, featuring elegant
-                    tailoring and booking consultations.</p>
-                <a class="link" href="https://tobyet-couture-showcase.vercel.app/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/doorstep-screenshot.png" alt="Doorstep Rwanda" class="project-img">
-                <span class="tag">E-commerce Platform</span>
-                <h5>Doorstep Rwanda</h5>
-                <p>A comprehensive buy-and-sell marketplace connecting local sellers with buyers across Rwanda,
-                    featuring multi-category browsing and direct communication.</p>
-                <a class="link" href="https://doorstep-murex.vercel.app/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/tobanod-screenshot.png" alt="Tobanod Technical" class="project-img">
-                <span class="tag">Corporate Website</span>
-                <h5>Tobanod Technical</h5>
-                <p>A professional construction solution platform specializing in premium flooring, 3D wall panels, and
-                    industrial installations across Nigeria.</p>
-                <a class="link" href="https://tobanod-builds-brilliant.vercel.app/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/epiphany-screenshot.png" alt="Epiphany" class="project-img">
-                <span class="tag">Web Platform</span>
-                <h5>Epiphany</h5>
-                <p>A premium tourism and travel platform for Rwanda, integrating a marketplace, event discovery, and
-                    AI-powered updates.</p>
-                <a class="link" href="https://epiphany-pi.vercel.app/dashboard" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <span class="tag">AI Integration</span>
-                <h5>NextGenWork</h5>
-                <p>A youth empowerment platform prototype designed to connect unemployed youth with digital jobs and
-                    mentorship.</p>
-                <a class="link" href="https://github.com/oteniyatobi">View Case Study <i
-                        class="fas fa-arrow-right"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/teespace-screenshot.png" alt="Tee Space" class="project-img">
-                <span class="tag">Education Technology</span>
-                <h5>Tee Space</h5>
-                <p>A personal learning hub that curates educational content from top global channels like Khan Academy
-                    and TED-Ed, making high-quality learning accessible to all.</p>
-                <a class="link" href="https://guided-knowledge-flow.vercel.app/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-
-            <div class="card project-card reveal">
-                <img src="images/gas-tracker-screenshot.png" alt="Gas Level Tracker" class="project-img">
-                <span class="tag">Utility & Web</span>
-                <h5>Gas Level Tracker</h5>
-                <p>A real-time monitoring solution designed to track gas consumption, manage multiple burners, and
-                    provide detailed usage history for optimized safety.</p>
-                <a class="link" href="https://gastracker.vercel.app/" target="_blank">View Live Site <i
-                        class="fas fa-external-link-alt"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <!---Certifications Section Start--->
-    <section class="service" id="certifications">
-        <div class="section-header reveal">
-            <p>Achievements</p>
-            <h2>My <span>Certifications</span></h2>
-        </div>
-        <div class="grid">
-            <div class="card reveal">
-                <i class="fas fa-rocket"></i>
-                <span class="tag">ALX Africa</span>
-                <h5>AI Career Essentials (AICE)</h5>
-                <p>Completed a 6-week programme focusing on essential AI tools, workflow automation, and career acceleration.</p>
-                <div class="hero-btns" style="margin-top: 1.5rem; gap: 1rem;">
-                    <a href="https://drive.google.com/file/d/1gbwdAor5UWULD8bfTPhOy1_S0bzVOcto/view?usp=sharing"
-                        target="_blank" rel="noopener noreferrer" class="btn-primary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">Verify Credential</a>
-                    <a href="images/alx-aice-certificate.png" target="_blank"
-                        rel="noopener noreferrer" class="btn-secondary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Certificate</a>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-certificate"></i>
-                <span class="tag">ALX Africa</span>
-                <h5>AI for Developers II</h5>
-                <p>Advanced certification in AI integration, prompt engineering, and building AI-powered applications.
-                </p>
-                <div class="hero-btns" style="margin-top: 1.5rem; gap: 1rem;">
-                    <a href="https://drive.google.com/file/d/10nijJwR3U2mDVq-x7Lj9ht-TkaP4EhFZ/view?usp=sharing"
-                        target="_blank" rel="noopener noreferrer" class="btn-primary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">Verify Credential</a>
-                    <a href="images/164-ai-for-developers-ii-certificate-oteniya-oluwatobi-jeremiah.png" target="_blank"
-                        rel="noopener noreferrer" class="btn-secondary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Certificate</a>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-award"></i>
-                <span class="tag">ALX Africa</span>
-                <h5>Pathway Foundations</h5>
-                <p>Comprehensive 8-month program covering tech-related education and essential career skills for the
-                    digital age.</p>
-                <div class="hero-btns" style="margin-top: 1.5rem; gap: 1rem;">
-                    <a href="https://drive.google.com/file/d/1XxWMyYDHeytlVbm8pwgF06hAw49Cvnfu/view?usp=sharing"
-                        target="_blank" rel="noopener noreferrer" class="btn-primary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">Verify Credential</a>
-                    <a href="images/alx-pathway-foundations-certificate-oteniya-oluwatobi-jeremiah.png" target="_blank"
-                        rel="noopener noreferrer" class="btn-secondary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Certificate</a>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-lightbulb"></i>
-                <span class="tag">Eduta Inc. Canada</span>
-                <h5>Critical Thinking</h5>
-                <p>Advanced course on building strong reasoning skills, exceptional commitment, and practical skills for
-                    professional growth.</p>
-                <div class="hero-btns" style="margin-top: 1.5rem; gap: 1rem;">
-                    <a href="https://drive.google.com/file/d/13sYOyVU4DmGH6D8zLzS7pvm-uMK-IwJP/view?usp=sharing"
-                        target="_blank" rel="noopener noreferrer" class="btn-primary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">Verify Credential</a>
-                    <a href="images/critical-thinking-certificate-oteniya-oluwatobi-jeremiah.png" target="_blank"
-                        rel="noopener noreferrer" class="btn-secondary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Certificate</a>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <i class="fas fa-robot"></i>
-                <span class="tag">Eduta Inc. Canada</span>
-                <h5>Prompt Engineering</h5>
-                <p>Specialized training in DeepSeek R1 basics and smarter AI use, focusing on practical prompt
-                    engineering techniques.</p>
-                <div class="hero-btns" style="margin-top: 1.5rem; gap: 1rem;">
-                    <a href="https://drive.google.com/file/d/11bmelY2Wl8csTp_ZoYvX8dIHSBw8YDuN/view?usp=sharing"
-                        target="_blank" rel="noopener noreferrer" class="btn-primary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">Verify Credential</a>
-                    <a href="images/prompt-engineering-certificate-oteniya-oluwatobi-jeremiah.png" target="_blank"
-                        rel="noopener noreferrer" class="btn-secondary"
-                        style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Certificate</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!---Footer Section Start--->
-    <footer>
-        <div class="cta-footer reveal">
-            <h2>Let's build something exceptional together.</h2>
-            <a href="mailto:oluwatobijeremiahoteniya@gmail.com" class="btn-primary">Contact Me</a>
-        </div>
-
-        <div class="social-links">
-            <a href="https://www.instagram.com/oteniyatobi"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://github.com/oteniyatobi"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/oteniya-oluwatobi-jeremiah-a9b4a433a"><i
-                    class="fa-brands fa-linkedin"></i></a>
-        </div>
-        <p class="copyright">Copyright &copy; 2025 Oteniya Oluwatobi. All Rights Reserved.</p>
     </footer>
 
-    <!-- Scripts -->
-    <script src="index.js"></script>
+    <!-- project details -->
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Close">
+            <i class="fas fa-xmark"></i></button>
+        <div class="drawer-body" id="drawer-body"></div>
+    </dialog>
+
+    <!-- photo viewer -->
+    <dialog class="lightbox" id="lightbox">
+        <button class="drawer-close" type="button" aria-label="Close" data-close>
+            <i class="fas fa-xmark"></i></button>
+        <img alt="">
+        <p></p>
+    </dialog>
+
+    <script src="index.js?v=1796299546"></script>
+    <script type="module" src="avatar.js?v=1796299546"></script>
+    <script type="module" src="hobbies.js?v=1796299546"></script>
 </body>
 
 </html>
