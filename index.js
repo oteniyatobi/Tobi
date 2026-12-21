@@ -1,5 +1,5 @@
 // =====================================================================
-// Content: the six projects worth a visitor's time
+// Content: the five projects worth a visitor's time
 // =====================================================================
 const projects = [
     {
@@ -27,6 +27,19 @@ const projects = [
         visual: { type: 'photo', img: 'images/lab/lab-05.jpg', caption: 'A build session with the ALU Robotics Club' },
     },
     {
+        name: 'AnySite Agent', kind: 'AI agents', badge: 'First version working',
+        lead: 'A JavaScript library that lets any AI agent use a website it has never seen. Give it a URL and it finds the search, runs it and returns clean results.',
+        tags: ['Node.js', 'Playwright', 'MCP', 'AI agents'],
+        points: [
+            'Finds search boxes in normal forms, app-style pages and web components, then offers them to agents as tools.',
+            'Plugs into AI apps such as Claude Code through the Model Context Protocol.',
+            'Reads and searches only: it blocks forms that send data and stops when a site refuses automation.',
+        ],
+        links: [],
+        note: 'Early version, code not public yet.',
+        visual: { type: 'agent' },
+    },
+    {
         name: 'TROJAN', kind: 'Cybersecurity', badge: 'Team project, in development',
         lead: 'An AI-assisted security platform that helps small businesses spot suspicious activity and understand alerts in plain language, without a security team.',
         tags: ['React', 'Supabase RLS', 'Docker', 'Python'],
@@ -49,30 +62,6 @@ const projects = [
         ],
         links: [['Code', 'https://github.com/oteniyatobi/siri-for-windows-TOBBIE-']],
         visual: { type: 'voice' },
-    },
-    {
-        name: 'RealSense Monitor', kind: 'Robotics tooling', badge: 'Python + Win32',
-        lead: 'Depth cameras fail quietly: one bad cable and the robot is blind. This tool shows instantly whether Intel RealSense D405 and D455 cameras are connected, and how fast.',
-        tags: ['Python', 'OpenCV', 'pyrealsense2', 'Win32 API'],
-        points: [
-            'Reads the Windows USB device list directly, so the check never blocks the camera.',
-            'Cross-checks with the RealSense SDK to tell a faulty connection from a missing one.',
-            'Shows USB speed, opens live colour and depth on request, and logs every plug and unplug.',
-        ],
-        links: [],
-        note: 'Internal tool, code not public.',
-        visual: { type: 'depth' },
-    },
-    {
-        name: 'Urban Mobility Explorer', kind: 'Data engineering', badge: 'Live, with a REST API',
-        lead: 'A dashboard and REST API for exploring a month of New York yellow taxi trips: millions of real records, cleaned and made explorable in the browser.',
-        tags: ['Flask', 'MySQL', 'SQLAlchemy', 'JavaScript'],
-        points: [
-            'Server-side filters by pickup date, payment type and zone.',
-            'Paginated trips with a detail view, plus charts by hour and payment type.',
-        ],
-        links: [['Open the dashboard', 'https://taxi.thetobi.tech'], ['Watch the demo', 'https://youtu.be/H2avaVy0rmI'], ['Code', 'https://github.com/oteniyatobi/urban-mobility-data-explorer']],
-        visual: { type: 'browser', img: 'images/work/taxi.jpg' },
     },
 ];
 
@@ -136,10 +125,13 @@ function visual(v) {
         }
         return el('figure', { className: 'visual voice' }, wave, el('q', { textContent: 'Hey Tobi, open my notes' }));
     }
-    if (v.type === 'depth') return el('figure', { className: 'visual depth' },
+    if (v.type === 'agent') return el('figure', { className: 'visual agent' },
         el('div', { className: 'status' },
-            el('span', { textContent: 'D455  connected  USB 3.2' }),
-            el('span', { className: 'warn', textContent: 'D405  connected  USB 2.1, check cable' })));
+            el('span', { textContent: 'connect  openlibrary.org' }),
+            el('span', { textContent: 'found  search' }),
+            el('span', { textContent: 'search  "Chinua Achebe"' }),
+            el('span', { textContent: 'result  Things Fall Apart' }),
+            el('span', { className: 'warn', textContent: 'blocked  forms that send data' })));
 }
 projects.forEach((p, i) => {
     const more = el('button', { type: 'button', className: 'btn btn-light more', textContent: 'How it works' });
@@ -160,7 +152,7 @@ projects.forEach((p, i) => {
 const drawer = document.getElementById('drawer');
 const drawerBody = document.getElementById('drawer-body');
 function openDrawer(p) {
-    drawerBody.replaceChildren(
+    drawerBody.replaceChildren(...[
         el('p', { className: 'kicker', textContent: p.kind }),
         el('h3', { id: 'drawer-title', textContent: p.name }),
         el('span', { className: 'badge', textContent: p.badge }),
@@ -169,7 +161,7 @@ function openDrawer(p) {
         el('ul', { className: 'tags' }, p.tags.map(t => el('li', { textContent: t }))),
         p.note ? el('p', { className: 'note', textContent: p.note }) : null,
         p.links.length ? el('div', { className: 'links' }, p.links.map(([t, h], i) => extLink(t, h, `btn ${i ? 'btn-outline' : 'btn-dark'}`))) : null,
-    );
+    ].filter(Boolean));
     drawer.showModal();
     drawer.scrollTop = 0;
 }

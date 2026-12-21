@@ -1598,7 +1598,7 @@ main>.panel:nth-child(6) {
     letter-spacing: -0.02em;
 }
 
-.visual.depth {
+.visual.agent {
     background:
         linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, .35)),
         radial-gradient(ellipse at 35% 45%, #ffef5a 0%, #ff9b2e 14%, #e2353b 26%, #8a2f9e 42%, #2b4bd6 60%, #0f1a6b 80%);
