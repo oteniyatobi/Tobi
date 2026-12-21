@@ -35,8 +35,8 @@ const projects = [
             'Plugs into AI apps such as Claude Code through the Model Context Protocol.',
             'Reads and searches only: it blocks forms that send data and stops when a site refuses automation.',
         ],
-        links: [],
-        note: 'Early version, code not public yet.',
+        links: [['Code', 'https://github.com/oteniyatobi/anysite-agent']],
+        note: 'Early version.',
         visual: { type: 'agent' },
     },
     {
