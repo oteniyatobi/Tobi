@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oteniya Oluwatobi Jeremiah | Portfolio</title>
     <meta name="description"
-        content="Tobi Oteniya, software engineer in Kigali. Robotics, cybersecurity and AI tools that run in the real world.">
+        content="Tobi Oteniya, software engineer in Kigali working across AI and cybersecurity: TROJAN, Driver Watch and robot-arm tooling at Verlet Robotics.">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="192x192" href="images/favicon.png?v=2">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -17,8 +17,10 @@
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=1797800100">
+    <link rel="stylesheet" href="style.css?v=1798413649">
 
+    <!-- hide the big word until the crash intro starts (hero-crash.js removes this; failsafe after 3s) -->
+    <script>document.documentElement.classList.add('crash-pending');setTimeout(function(){document.documentElement.classList.remove('crash-pending')},3000)</script>
     <script type="importmap">
         {
             "imports": {
@@ -54,8 +56,7 @@
         <div class="hero-foot">
             <div class="hero-intro">
                 <h1>Oteniya Oluwatobi Jeremiah</h1>
-                <p>Software engineer in Kigali. I build robots, test how systems break, and ship AI that works on real
-                    roads.</p>
+                <p>Software engineer in Kigali. I work in AI and cybersecurity.</p>
                 <div class="hero-actions">
                     <a href="#work" class="btn btn-light magnetic">See my work</a>
                     <a href="mailto:oluwatobijeremiahoteniya@gmail.com" class="btn btn-ghost magnetic">Email me</a>
@@ -75,26 +76,25 @@
         <section class="about panel" id="about" data-say="That's me, in words. Keep scrolling.">
             <div class="wrap">
                 <h2>About</h2>
-                <p class="manifesto" id="manifesto">I'm a software engineer in Kigali, and I like problems you can
-                    touch. A rover that has to cross real turf in front of judges. A server someone is actively trying
-                    to get into. A model that has to run on a cheap phone in a moving car. I write the code, wire the
-                    sensors, and test what happens when it all goes wrong.</p>
+                <p class="manifesto" id="manifesto">I'm a software engineer in Kigali. I work in AI and cybersecurity, and I
+                    build things to solve real problems.</p>
 
                 <div class="stats focus">
                     <div class="stat">
-                        <span class="focus-title">Robotics</span>
-                        <span class="stat-label">Rover software with the ALU Robotics Club. We took 2nd at PARC 2025
-                            and Best Live Demonstration.</span>
+                        <span class="focus-title">AI and machine learning</span>
+                        <span class="stat-label">I study Software Engineering at ALU, specialising in machine learning. I built Driver Watch, an app that uses the phone camera to catch drivers falling asleep,
+                            and Hey Tobi, a voice assistant for Windows.</span>
                     </div>
                     <div class="stat">
                         <span class="focus-title">Cybersecurity</span>
-                        <span class="stat-label">ALX Cyber Security graduate, building TROJAN, an AI security platform
-                            for small businesses.</span>
+                        <span class="stat-label">ALX Cyber Security graduate. I'm building TROJAN, a security tool that watches a small
+                            business's computers for attacks and explains each alert in plain English.</span>
                     </div>
                     <div class="stat">
-                        <span class="focus-title">AI</span>
-                        <span class="stat-label">Driver Watch spots tired and distracted drivers in real time, right in
-                            the browser.</span>
+                        <span class="focus-title">Robotics</span>
+                        <span class="stat-label">At Verlet Robotics I built the tool that sets up robot-arm stations: it reads the
+                            arm's motors over CAN bus and walks you through each joint in 3D. I also manage the ALU
+                            Robotics Club.</span>
                     </div>
                 </div>
 
@@ -102,11 +102,16 @@
                     <figure class="about-photo tilt">
                         <img src="images/profile_pic.jpg" alt="Tobi in a plaid shirt and cap, giving a thumbs up"
                             loading="lazy">
-                        <figcaption>The real one. The afro is under the cap.</figcaption>
                     </figure>
                     <div class="about-side">
-                        <p>BSc Software Engineering at the African Leadership University. Facilitator on the ALX
-                            Pathway Program. Member of the ALU Robotics Club team that took 2nd at PARC in Dakar.</p>
+                        <p>BSc Software Engineering at the African Leadership University, specialising in machine learning.</p>
+                        <h3>Experience</h3>
+                        <ul class="roles">
+                            <li><strong>Software Engineer Intern, Verlet Robotics</strong><span>Sep to Dec 2026</span></li>
+                            <li><strong>Program Lead, Claude Builder Club at ALU</strong><span>Nov 2026 to now</span></li>
+                            <li><strong>Program Manager, ALU Robotics Club</strong><span>Jun 2026 to now</span></li>
+                            <li><strong>Mentor, ALX Africa</strong><span>Sep 2025 to Sep 2026</span></li>
+                        </ul>
                         <h3>What I work with</h3>
                         <ul class="stack" id="stack">
                             <li><i class="fa-brands fa-python"></i> Python</li>
@@ -116,7 +121,10 @@
                             <li><i class="fa-brands fa-react"></i> React</li>
                             <li><i class="fa-brands fa-node-js"></i> Node.js</li>
                             <li><i class="fas fa-brain"></i> TensorFlow.js</li>
-                            <li><i class="fas fa-camera"></i> OpenCV</li>
+                            <li><i class="fas fa-flask"></i> Flask</li>
+                            <li><i class="fas fa-shield-halved"></i> Wazuh</li>
+                            <li><i class="fas fa-network-wired"></i> Suricata</li>
+                            <li><i class="fas fa-magnifying-glass"></i> Nmap</li>
                             <li><i class="fas fa-database"></i> SQL</li>
                             <li><i class="fas fa-bolt"></i> Supabase</li>
                             <li><i class="fa-brands fa-docker"></i> Docker</li>
@@ -146,8 +154,7 @@
             <div class="wrap lab-head">
                 <div>
                     <h2>The lab</h2>
-                    <p>Build days with the ALU Robotics Club: chassis, wiring, motor controllers and a lot of
-                        zip ties. Drag the photos around the bench.</p>
+                    <p>Photos of things I've built. Drag them around the bench, double-click one to look closer.</p>
                 </div>
                 <div class="lab-tools">
                     <button type="button" class="btn btn-dark" id="tidy">Tidy up</button>
@@ -160,8 +167,9 @@
         <!-- ============ HOBBIES ============ -->
         <section class="hobbies panel" id="hobbies" data-say="Astronomy is my favourite. Click a planet.">
             <div class="hobbies-head">
-                <h2>When I'm not coding</h2>
-                <p>I'm mostly looking up. Astronomy is my favourite, then football and robots. All three are playable.</p>
+                <h2>My hobbies</h2>
+                <p>Outside work, my hobbies are astronomy, football and robotics. Astronomy is my favourite. Each one has
+                    a small game below that you can play.</p>
             </div>
 
             <div class="space" id="space" tabindex="0"
@@ -276,9 +284,10 @@
         <p></p>
     </dialog>
 
-    <script src="index.js?v=1797800100"></script>
-    <script type="module" src="avatar.js?v=1796299546"></script>
-    <script type="module" src="hobbies.js?v=1796299546"></script>
+    <script src="hero-crash.js?v=1798413535"></script>
+    <script src="index.js?v=1798413668"></script>
+    <script type="module" src="avatar.js?v=1798413535"></script>
+    <script type="module" src="hobbies.js?v=1798413535"></script>
 </body>
 
 </html>

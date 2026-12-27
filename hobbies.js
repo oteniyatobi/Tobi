@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+// Let the hero crash intro play on a free main thread first; building this scene freezes the page for a moment.
+await new Promise(r => { if (window.__introDone) return r(); addEventListener('tobi:intro-done', r, { once: true }); setTimeout(r, 4000); });
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (a, b, k, dt) => a + (b - a) * Math.min(1, dt * k);

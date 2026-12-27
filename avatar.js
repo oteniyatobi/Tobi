@@ -3,6 +3,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+// Let the hero crash intro play on a free main thread first; building this scene freezes the page for a moment.
+await new Promise(r => { if (window.__introDone) return r(); addEventListener('tobi:intro-done', r, { once: true }); setTimeout(r, 4000); });
+
 const canvas = document.getElementById('avatar');
 const stage = document.getElementById('stage');
 const hero = document.getElementById('home');

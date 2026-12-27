@@ -3,28 +3,46 @@
 // =====================================================================
 const projects = [
     {
-        name: 'Driver Watch', kind: 'AI + computer vision', badge: 'Runs in the browser, no extra hardware',
-        lead: 'Spots driver fatigue in real time from a phone camera, sounds an alarm, records dashcam footage and sends GPS alerts over WhatsApp. No extra hardware.',
-        tags: ['TensorFlow.js', 'Computer vision', 'Supabase', 'Twilio', 'Capacitor'],
+        name: 'TROJAN', kind: 'Cybersecurity', badge: 'Team of 5, in development',
+        lead: 'TROJAN is a security tool for small businesses that have no security team. It watches their computers for attacks, explains each alert in plain English, and checks their websites for weak spots.',
+        tags: ['Wazuh', 'Suricata', 'Flask', 'Groq', 'Nuclei', 'Nmap', 'Supabase RLS', 'Docker'],
         points: [
-            'A face model runs in the browser and fires an alarm when your eyes stay closed too long.',
-            'Records dashcam footage and sends your location to emergency contacts over WhatsApp.',
-            'A fleet dashboard lets companies see alerts across all their drivers.',
+            'I wrote the Flask API that takes Wazuh alerts, including Suricata network detections, from client machines, plus the scripts that ship those logs to it. A Groq LLM explains each alert in plain language.',
+            'I built a local attack lab: an attacker container and a victim container on a private Docker bridge, with Suricata watching the traffic and Wazuh raising the alerts that reach the dashboard. The demo attacks are simulated.',
+            'Website scans: a business proves it owns a site by placing a file in .well-known, then the backend starts a GitHub Actions workflow that runs Nuclei and Nmap against it and reports findings back with a worker secret.',
+            'I moved the database to Supabase Postgres with row-level security, so each organisation only ever sees its own alerts and findings, and deployed the UI and API on Vercel.',
+            'I built the admin site: Wazuh onboarding steps for new clients, team members, and scans launched from the dashboard.',
+        ],
+        links: [['Live demo', 'https://trojan-cyb.vercel.app'], ['Code', 'https://github.com/oteniyatobi/Trojan-Cyb']],
+        note: 'Some parts, such as host health, are still demo data.',
+        visual: { type: 'browser', img: 'images/work/trojan.jpg', alt: 'TROJAN sign-in page' },
+    },
+    {
+        name: 'Driver Watch', kind: 'AI + computer vision', badge: 'Top 7 of 770+ teams, Codextreme 2026',
+        lead: 'A fleet-safety app I founded. It uses the phone camera to spot tired drivers, warns them when they speed, and calls for help after a crash.',
+        tags: ['TensorFlow.js', 'Computer vision', 'Express', 'Supabase', 'Twilio', 'Capacitor'],
+        points: [
+            'A face model runs on the phone and sounds an alarm when the driver\'s eyes stay closed too long. No extra hardware.',
+            'Checks the road\'s speed limit from OpenStreetMap every 15 seconds and compares it with GPS speed. WhatsApp warnings are limited to one every 8 minutes, so nobody gets spammed.',
+            'Confirms a crash across several motion-sensor readings before it sends a WhatsApp alert with a map link and places a Twilio voice call to the saved contact.',
+            'A fleet dashboard shows alerts across all of a company\'s drivers. Supabase row-level security keeps each fleet\'s data private.',
         ],
         links: [['Visit driverwatch.tech', 'https://driverwatch.tech'], ['Code', 'https://github.com/oteniyatobi/drive--watch']],
         visual: { type: 'browser', img: 'images/work/driverwatch.jpg' },
     },
     {
-        name: 'PARC 2025 Rover', kind: 'Robotics', badge: '2nd overall + Best Live Demonstration',
-        lead: 'A four-wheeled outdoor rover our ALU team built and ran at the Pan-African Robotics Competition in Dakar, judged by VEX Robotics, the Mastercard Foundation, IEEE CSS and DAUST.',
-        tags: ['Rover', 'Embedded', 'Sensors', 'Field testing'],
+        name: 'Robot-arm teleop tools', kind: 'Robotics internship', badge: 'Verlet Robotics, Sep to Dec 2026',
+        lead: 'At Verlet Robotics I built the tools that set up teleoperation stations, where a person moves a GELLO controller arm and a YAM robot arm follows.',
+        tags: ['Python', 'CAN bus', 'Damiao motors', 'Docker', 'GitHub Actions'],
         points: [
-            'The rover had to cross an outdoor turf track reliably under competition conditions.',
-            '2nd overall against university teams from across Africa, on our debut.',
-            'The live run earned the Best Live Demonstration Award.',
+            'A GELLO reconfigurator: a Python server reads each arm\'s Damiao motors over USB-to-CAN at 1 Mbit/s, and a live 3D model of the YAM arm in the browser walks operators through mapping every joint. Covered by 15 automated tests.',
+            'Replugged USB-to-CAN adapters reattach themselves under WSL through usbipd, and a bench page lets you jog joints and test the gripper.',
+            'When a billing limit stopped GitHub\'s hosted runners, I moved the Linux CI jobs of 11 repositories onto 8 self-hosted Docker runners and fixed a cache path that forced a camera SDK to rebuild for over 2 hours.',
+            'Also: a FastAPI and Node.js bridge that files vendors\' WhatsApp replies against the right purchase, Pi Zero 2 W firmware for headband recorders, and a permissions admin console.',
         ],
-        links: [['ALU Robotics Club', 'https://alu-robotics-club.vercel.app'], ['Lab photos', '#lab']],
-        visual: { type: 'photo', img: 'images/lab/lab-05.jpg', caption: 'A build session with the ALU Robotics Club' },
+        links: [],
+        note: 'Company work, so there is no public code.',
+        visual: { type: 'points' },
     },
     {
         name: 'AnySite Agent', kind: 'AI agents', badge: 'First version working',
@@ -37,19 +55,7 @@ const projects = [
         ],
         links: [['Code', 'https://github.com/oteniyatobi/anysite-agent']],
         note: 'Early version.',
-        visual: { type: 'agent' },
-    },
-    {
-        name: 'TROJAN', kind: 'Cybersecurity', badge: 'Team project, in development',
-        lead: 'An AI-assisted security platform that helps small businesses spot suspicious activity and understand alerts in plain language, without a security team.',
-        tags: ['React', 'Supabase RLS', 'Docker', 'Python'],
-        points: [
-            'Overview, Alerts, Findings, Scans, Health and Settings dashboards.',
-            "Row-level security keeps each organisation's alerts and findings separate.",
-            'A Dockerised scan worker is in progress; scans are still demo data today.',
-        ],
-        links: [['Live demo', 'https://trojan-cyb.vercel.app'], ['Code', 'https://github.com/oteniyatobi/Trojan-Cyb']],
-        visual: { type: 'logo', img: 'images/work/trojan-logo.png' },
+        visual: { type: 'points' },
     },
     {
         name: '"Hey Tobi"', kind: 'Voice AI for Windows', badge: 'Runs on boot, private by design',
@@ -61,7 +67,7 @@ const projects = [
             'Speaks back offline and lives in the system tray from the moment the PC boots.',
         ],
         links: [['Code', 'https://github.com/oteniyatobi/siri-for-windows-TOBBIE-']],
-        visual: { type: 'voice' },
+        visual: { type: 'points' },
     },
 ];
 
@@ -106,32 +112,11 @@ const say = (text, move) => dispatchEvent(new CustomEvent('tobi:say', { detail: 
 // Work slides
 // =====================================================================
 const track = document.getElementById('work-track');
-function visual(v) {
-    if (v.type === 'browser') return el('figure', { className: 'visual browser' }, el('img', { src: v.img, alt: '', loading: 'lazy' }));
+function visual(v, p) {
+    // real screenshots only; projects without one show their highlights instead of a made-up picture
+    if (v.type === 'browser') return el('figure', { className: 'visual browser' }, el('img', { src: v.img, alt: v.alt || '', loading: 'lazy' }));
     if (v.type === 'photo') return el('figure', { className: 'visual' }, el('img', { src: v.img, alt: '', loading: 'lazy' }), el('figcaption', { textContent: v.caption }));
-    if (v.type === 'logo') return el('figure', { className: 'visual logo' },
-        el('img', { src: v.img, alt: 'TROJAN logo', loading: 'lazy' }),
-        el('div', { className: 'alerts', ariaHidden: 'true' },
-            el('div', { textContent: 'Login from a new country. Probably you, but check.' }),
-            el('div', { textContent: 'Port 3389 open to the internet. Close it.' }),
-            el('div', { textContent: '41 failed logins in 2 minutes. Account locked.' })));
-    if (v.type === 'voice') {
-        const wave = el('div', { className: 'wave', ariaHidden: 'true' });
-        for (let i = 0; i < 28; i++) {
-            const b = el('i');
-            b.style.setProperty('--h', `${30 + Math.round(Math.abs(Math.sin(i * .7)) * 90)}px`);
-            b.style.animationDelay = `${(i % 7) * .09}s`;
-            wave.append(b);
-        }
-        return el('figure', { className: 'visual voice' }, wave, el('q', { textContent: 'Hey Tobi, open my notes' }));
-    }
-    if (v.type === 'agent') return el('figure', { className: 'visual agent' },
-        el('div', { className: 'status' },
-            el('span', { textContent: 'connect  openlibrary.org' }),
-            el('span', { textContent: 'found  search' }),
-            el('span', { textContent: 'search  "Chinua Achebe"' }),
-            el('span', { textContent: 'result  Things Fall Apart' }),
-            el('span', { className: 'warn', textContent: 'blocked  forms that send data' })));
+    return el('div', { className: 'visual points' }, el('ul', {}, p.points.slice(0, 3).map(t => el('li', { textContent: t }))));
 }
 projects.forEach((p, i) => {
     const more = el('button', { type: 'button', className: 'btn btn-light more', textContent: 'How it works' });
@@ -144,7 +129,7 @@ projects.forEach((p, i) => {
             el('p', { className: 'lead', textContent: p.lead }),
             el('ul', { className: 'tags' }, p.tags.map(t => el('li', { textContent: t }))),
             el('div', { className: 'slide-actions' }, more, p.links.slice(0, 1).map(([t, h]) => extLink(t, h, 'btn btn-ghost')))),
-        visual(p.visual));
+        visual(p.visual, p));
     track.append(slide);
 });
 
@@ -412,7 +397,7 @@ const commands = {
         'clear         wipe the screen\n',
         span('muted', 'Up arrow for history.'),
     ),
-    whoami: () => print('Oteniya Oluwatobi Jeremiah. Tobi.\nSoftware engineer in Kigali. Robotics, cybersecurity and AI.\nPARC 2025 team: 2nd overall + Best Live Demonstration.'),
+    whoami: () => print('Oteniya Oluwatobi Jeremiah. Tobi.\nSoftware engineer in Kigali, working across AI and cybersecurity.\nStudying Software Engineering at ALU, specialising in machine learning.'),
     projects: () => {
         projects.forEach(p => print('  ', span('ok', p.name.padEnd(26)), span('muted', p.kind)));
         print(span('muted', 'Type open <name> for details.'));
@@ -420,7 +405,7 @@ const commands = {
     open: arg => {
         const q = (arg || '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
         const p = projects.find(x => q && x.name.toLowerCase().replace(/[^a-z0-9 ]/g, '').includes(q));
-        if (!p) return print(`No project matches "${arg || ''}". Try: open rover, open trojan, open driver`);
+        if (!p) return print(`No project matches "${arg || ''}". Try: open trojan, open driver, open teleop`);
         print(span('ok', `Opening ${p.name}...`));
         setTimeout(() => openDrawer(p), 300);
     },
@@ -428,8 +413,8 @@ const commands = {
         ['Starting scan of tobi.kigali ...', 'PORT     STATE     SERVICE',
             '22/tcp   filtered  ssh            (nice try)',
             '443/tcp  open      portfolio      (you are here)',
-            '1337/tcp open      robotics       PARC 2025 rover',
-            '8080/tcp open      ai             driver-watch, hey-tobi',
+            '1337/tcp open      security       trojan (wazuh, suricata)',
+            '8080/tcp open      ai             driver-watch, hey-tobi, anysite',
             'Scan done. 3 services up, 0 vulnerabilities you are getting from me.',
         ].forEach((l, i) => setTimeout(() => print(i === 0 ? span('muted', l) : l), reduceMotion ? 0 : i * 180));
     },
